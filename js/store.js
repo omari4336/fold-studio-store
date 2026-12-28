@@ -15,6 +15,7 @@ function button(label,action){
 function image(p){
  const el=make('img')
  el.src=p.image
+ el.onerror=()=>{el.onerror=null;el.src='images/mark.svg'}
  el.alt=p.title
  return el
 }
@@ -94,7 +95,7 @@ function render(){
  for(let n=1;n<=last;n++)link(n,n)
  link('Next',page+1)
 }
-const dialog=document.querySelector('dialog'), content=$('content')
+const dialog=document.querySelector('dialog[aria-labelledby=title]'), content=$('content')
 let opener
 function show(title,...nodes){
  opener=document.activeElement
@@ -108,7 +109,18 @@ dialog.onclose=()=>opener?.focus()
 function details(p){
  show(p.title,image(p),make('p',p.category+' · '+money(p.price)),make('p',p.description),addButton(p))
 }
-const bag=JSON.parse(localStorage.bag||'{}')
+function readBag(){
+ try{return JSON.parse(localStorage.bag||'{}')||{}}
+ catch{return {}}
+}
+let bag=readBag()
+addEventListener('storage',event=>{
+ if(event.key==='bag'){
+  bag=readBag()
+  count()
+  if(dialog.open && $('title').textContent==='Your bag')paintBag()
+ }
+})
 function count(){
  $('cart').textContent='Bag · '+Object.values(bag).reduce((sum,p)=>sum+p.qty,0)
 }
@@ -135,7 +147,23 @@ function paintBag(){
  let total=0
  for(const p of Object.values(bag)){
   const row=make('div',null,'row')
-  const change=qty=>{update(p,qty);paintBag()}
+  const change=qty=>{
+   if(qty<=0){
+    const confirm=$('confirm')
+    $('itemName').textContent=p.title
+    confirm.returnValue='keep'
+    confirm.onclose=()=>{
+     if(confirm.returnValue==='remove'){ update(p,0);paintBag();$('close').focus() }
+    }
+    confirm.onclick=e=>{if(e.target===confirm)confirm.close('keep')}
+    confirm.showModal()
+    return
+   }
+   update(p,qty)
+   paintBag()
+   content.querySelector('[data-id="'+p.id+'"] button:nth-of-type('+(qty>p.qty?2:1)+')')?.focus()
+  }
+  row.dataset.id=p.id
   row.append(make('span',p.title),button('−',()=>change(p.qty-1)),make('b',p.qty),button('+',()=>change(p.qty+1)),button('Remove',()=>change(0)),make('b',money(p.price*p.qty)))
   total+=p.price*p.qty
   content.append(row)

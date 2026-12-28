@@ -1,17 +1,18 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Store | Fold Studio</title><link rel="stylesheet" href="css/styles.css">
+<link rel="icon" href="images/mark.svg"><title>Store | Fold Studio</title><link rel="stylesheet" href="css/styles.css">
 <script defer src="js/common.js"></script><script defer src="js/store.js"></script></head>
-<body><header><a class="logo" href="index.html">Fold Studio</a><nav>
-<a href="index.html" data-ar="الرئيسية">Home</a><a href="store.html" data-ar="المتجر">Store</a>
+<body class="store"><header><a class="logo" href="index.html">Fold Studio</a><nav>
+<a href="index.html" data-ar="الرئيسية">Home</a><a aria-current="page" href="store.html" data-ar="المتجر">Store</a>
 <button id="cart">Bag · 0</button>
 <button id="theme" aria-label="Toggle theme">◐</button></nav></header>
 <main><h1>Studio Store</h1>
-<div class="row"><input type="search" id="search" placeholder="Search products" aria-label="Search products">
+<div class="row tools"><input type="search" id="search" placeholder="Search products" aria-label="Search products">
 <select id="category" aria-label="Category" class="skeleton"><option value="">All categories</option></select>
 <select id="sort" aria-label="Sort by price"><option value="">Featured</option><option value="1">Price ↑</option><option value="-1">Price ↓</option></select>
 <button id="grid">Grid</button><button id="list">List</button></div>
 <p role="status" id="status"></p><div id="products"></div><nav id="pages" aria-label="Pages"></nav>
-<dialog aria-labelledby="title"><div class="inside"><button id="close" aria-label="Close">×</button><h2 id="title"></h2><div id="content"></div></div></dialog></main>
+<dialog aria-labelledby="title"><div class="inside"><button id="close" aria-label="Close">×</button><h2 id="title"></h2><div id="content"></div></div></dialog>
+<dialog id="confirm" aria-labelledby="question"><form method="dialog" class="inside"><h2 id="question">Remove this product?</h2><p id="itemName"></p><div class="row"><button value="keep" autofocus>Keep item</button><button value="remove" class="cta">Remove</button></div></form></dialog></main>
 <footer><b>© Fold Studio</b><a href="legal.html#privacy" data-ar="سياسة الخصوصية">Privacy Policy</a><a href="legal.html#terms" data-ar="الشروط والأحكام">Terms and Conditions</a></footer>
 </body></html>
