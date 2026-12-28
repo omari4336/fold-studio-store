@@ -19,3 +19,9 @@ if(!store){
  translate(localStorage.lang||'en')
  $('lang').onclick=()=>translate(localStorage.lang=root.lang==='en'?'ar':'en')
 }
+
+// The preview and other open pages share preferences on the same origin.
+addEventListener('storage', event => {
+ if(event.key==='theme' && event.newValue) theme(event.newValue)
+ if(!store && event.key==='lang' && event.newValue) translate(event.newValue)
+})
