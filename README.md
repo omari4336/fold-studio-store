@@ -24,3 +24,8 @@ During a fresh load, each endpoint returned HTTP 200 once per page load in Chrom
 | GET https://fakestoreapi.com/products/categories | 200 |
 
 To reproduce, open DevTools → Network, filter by Fetch/XHR, clear the log and reload store.html. Changing a filter or page does not fetch the catalog again.
+
+![Chrome Network panel showing both successful Fetch requests](screens/network.png)
+
+## Development note
+OpenAI Codex generated the implementation, documentation and browser tests for this project from the assignment brief. Screenshots show the running site and its live catalog requests.
