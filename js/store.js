@@ -94,3 +94,54 @@ function render(){
  for(let n=1;n<=last;n++)link(n,n)
  link('Next',page+1)
 }
+const dialog=document.querySelector('dialog'), content=$('content')
+let opener
+function show(title,...nodes){
+ opener=document.activeElement
+ $('title').textContent=title
+ content.replaceChildren(...nodes)
+ dialog.showModal()
+}
+$('close').onclick=()=>dialog.close()
+dialog.onclick=e=>{if(e.target===dialog)dialog.close()}
+dialog.onclose=()=>opener?.focus()
+function details(p){
+ show(p.title,image(p),make('p',p.category+' · '+money(p.price)),make('p',p.description),addButton(p))
+}
+const bag=JSON.parse(localStorage.bag||'{}')
+function count(){
+ $('cart').textContent='Bag · '+Object.values(bag).reduce((sum,p)=>sum+p.qty,0)
+}
+function update(p,qty){
+ if(qty>0)bag[p.id]={...p,qty}
+ else delete bag[p.id]
+ localStorage.bag=JSON.stringify(bag)
+ console.log('[cart] product',p.id,'quantity',qty)
+ count()
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
+ $('cart').animate([{transform:'scale(1.15)'},{transform:'scale(1)'}],300)
+}
+function addButton(p){
+ const add=button('Add to cart',()=>{
+  update(p,(bag[p.id]?.qty||0)+1)
+  add.textContent='✓ Added'
+  add.disabled=true
+  setTimeout(()=>{add.textContent='Add to cart';add.disabled=false},700)
+ })
+ return add
+}
+function paintBag(){
+ content.replaceChildren()
+ let total=0
+ for(const p of Object.values(bag)){
+  const row=make('div',null,'row')
+  const change=qty=>{update(p,qty);paintBag()}
+  row.append(make('span',p.title),button('−',()=>change(p.qty-1)),make('b',p.qty),button('+',()=>change(p.qty+1)),button('Remove',()=>change(0)),make('b',money(p.price*p.qty)))
+  total+=p.price*p.qty
+  content.append(row)
+ }
+ content.append(make('h3',total?'Total '+money(total):'Your bag is empty'))
+}
+$('cart').onclick=()=>{show('Your bag');paintBag()}
+count()
+load()

@@ -38,3 +38,23 @@ small{font:bold 13px monospace;letter-spacing:.08em}
 @media(prefers-reduced-motion:no-preference){.enter{animation:enter .6s both}}
 @media(max-width:780px){.grid,.hero{grid-template-columns:1fr}.hero svg{max-width:300px;margin:auto}nav{gap:8px;font-size:14px}header{gap:8px;padding-block:10px}button{padding:8px 12px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+#products{margin-block:28px}
+#products.grid{grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr))}
+#products .card{display:flex;flex-direction:column;gap:16px;justify-content:space-between}
+#products button:first-child{border:none;border-radius:10px;text-align:start;padding:0;background:transparent;color:inherit}
+img{display:block;width:100%;height:200px;object-fit:contain;background:white;padding:18px;border-radius:16px;margin-bottom:14px}
+.list{display:grid;gap:12px}
+.list .card button:first-child{display:flex;align-items:center;gap:12px}
+.list img{width:80px;height:90px;margin:0;padding:6px}
+@media(min-width:780px){#products.list .card{flex-direction:row;align-items:center}.list button:first-child{flex:1}}
+dialog{width:min(92%,560px);padding:0;border:0;background:var(--box);color:var(--ink);border-radius:24px}
+.inside{padding:24px}
+dialog h2{font-size:28px}
+#close{float:right}
+dialog::backdrop{background:#1119}
+html:has(dialog[open]){overflow:hidden}
+#content .row{border-bottom:1px solid var(--line);padding-block:15px}
+#content span{width:100%}
+.skeleton{background:var(--line);animation:pulse 1s infinite alternate;color:transparent}
+.card.skeleton{height:390px}
+@keyframes pulse{to{opacity:.4}}
